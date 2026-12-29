@@ -847,12 +847,12 @@
 
             <a
               id="wa-share-btn"
-              href="#"
+              href="https://chat.whatsapp.com/LWFXmuDqNV1HAl0lMGHBBq?s=sw&amp;p=i&amp;iam=2"
               target="_blank"
               rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-deep text-white font-bold text-sm py-3.5 px-5 rounded-full shadow-md transition"
             >
-              <span>Kirim Konfirmasi via WhatsApp</span>
+              <span>Gabung Grup WhatsApp</span>
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
               </svg>
@@ -862,51 +862,13 @@
       </section>
 
       <!-- =================================================================
-           7. DISCREET LINK GENERATOR PANEL ("BUAT LINK KHUSUS BRIDESMAID")
+           7. FOOTER
            ================================================================= -->
       <footer class="pt-4 border-t border-burgundy/15 text-center space-y-4">
         <p class="font-serif italic text-xl text-burgundy">
           With Love, Lailan &amp; Arif
         </p>
 
-        <!-- Tombol Toggle Collapsible -->
-        <div>
-          <button
-            id="toggle-generator-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 text-xs font-medium text-olive hover:text-olive-dark bg-olive-tint px-4 py-2 rounded-full border border-olive/25 transition cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-            </svg>
-            <span>Buat Link Khusus Bridesmaid</span>
-          </button>
-        </div>
-
-        <!-- Panel Generator Link Personalisasi -->
-        <div id="link-generator-panel" class="hidden max-w-md mx-auto bg-olive-tint rounded-2xl p-4 border border-olive/30 text-left space-y-3">
-          <p class="text-xs text-burgundy/85 font-medium">
-            Ketik nama sahabatmu untuk membuat tautan undangan personal:
-          </p>
-          <div class="flex gap-2">
-            <input
-              type="text"
-              id="custom-guest-input"
-              placeholder="Contoh: Dinda Ayu"
-              class="flex-1 px-3.5 py-2.5 rounded-xl bg-purewhite border border-burgundy/30 text-xs sm:text-sm text-burgundy focus:outline-none focus:border-olive"
-            />
-            <button
-              id="copy-link-btn"
-              type="button"
-              class="bg-olive hover:bg-olive-dark text-white text-xs font-bold px-4 py-2.5 rounded-xl shrink-0 transition cursor-pointer"
-            >
-              Salin Link
-            </button>
-          </div>
-          <div class="bg-white/90 p-2.5 rounded-xl border border-burgundy/15">
-            <p id="generated-url-preview" class="text-[11px] text-olive break-all font-mono"></p>
-          </div>
-        </div>
       </footer>
 
     </div>
@@ -1264,8 +1226,7 @@
         document.getElementById('sum-attendance').textContent = attendanceVal;
         document.getElementById('sum-size').textContent = sizeVal;
         document.getElementById('sum-size-detail').innerHTML = `<strong>Detail:</strong> ${sizeDetailVal}`;
-        const waText = `Halo Lailan! 💍✨\nSaya *${nameVal}* konfirmasi undangan Bridesmaid untuk pernikahan *Lailan & Arif* (Minggu, 14 Maret 2027).\n\n• *Kehadiran:* ${attendanceVal}\n• *Ukuran Busana:* ${sizeVal}\n• *Detail Ukuran:* ${sizeDetailVal}\n\nSampai ketemu di hari bahagia! 💕`;
-        waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+        waShareBtn.href = 'https://chat.whatsapp.com/LWFXmuDqNV1HAl0lMGHBBq?s=sw&p=i&iam=2';
 
         if (!isRsvpSheetConfigured()) {
           showRsvpSummary();
@@ -1313,44 +1274,6 @@
         }
       });
 
-      // =========================================================================
-      // 11. GENERATOR LINK KHUSUS BRIDESMAID (?to=...)
-      // =========================================================================
-      const toggleGenBtn = document.getElementById('toggle-generator-btn');
-      const genPanel = document.getElementById('link-generator-panel');
-      const customGuestInput = document.getElementById('custom-guest-input');
-      const urlPreview = document.getElementById('generated-url-preview');
-      const copyLinkBtn = document.getElementById('copy-link-btn');
-
-      function updateGeneratedUrl() {
-        const baseUrl = window.location.origin + window.location.pathname;
-        const typedName = customGuestInput.value.trim();
-        const finalUrl = typedName
-          ? `${baseUrl}?to=${encodeURIComponent(typedName)}`
-          : `${baseUrl}?to=Dinda+Ayu`;
-        urlPreview.textContent = finalUrl;
-        return finalUrl;
-      }
-
-      updateGeneratedUrl();
-
-      toggleGenBtn.addEventListener('click', () => {
-        genPanel.classList.toggle('hidden');
-      });
-
-      customGuestInput.addEventListener('input', updateGeneratedUrl);
-
-      copyLinkBtn.addEventListener('click', () => {
-        const textToCopy = updateGeneratedUrl();
-        const tempInput = document.createElement('textarea');
-        tempInput.value = textToCopy;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-
-        showToast('Link undangan khusus berhasil disalin!');
-      });
     });
 
     // =========================================================================
